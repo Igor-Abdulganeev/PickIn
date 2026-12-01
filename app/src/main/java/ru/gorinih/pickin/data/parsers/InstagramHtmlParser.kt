@@ -207,7 +207,7 @@ class InstagramHtmlParser {
             ?.get("candidates") as? JsonArray
             ?: return extractDisplayUri(media)
 
-        val filterCandidates = candidates.filter { it.toString().contains("?stp=dst-jpg_") }
+        val filterCandidates = candidates.filter { it.toString().contains("?stp=dst-jp") }
 
         val parsedCandidates = if (filterCandidates.isNotEmpty()) filterCandidates
             .mapNotNull { it.jsonObjectOrNull() }
