@@ -14,23 +14,34 @@ import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_KEY_FILE_URL
 import ru.gorinih.pickin.data.storage.InstagramStorage
 import ru.gorinih.pickin.data.storage.models.DownloadResult
 import ru.gorinih.pickin.data.storage.models.MediaResult
+import java.io.File
+import java.util.UUID
 
 /**
  * Created by Igor Abdulganeev on 23.11.2026
  */
 
 class DownloadWorker(
-    context: Context,
+    private val context: Context,
     params: WorkerParameters,
     private val storage: InstagramStorage,
     private val json: Json,
 ) : CoroutineWorker(appContext = context, params = params) {
     override suspend fun doWork(): Result {
-
         val author = inputData.getString(KEY_POST_AUTHOR) ?: ""
         val nick = inputData.getString(KEY_POST_NICK) ?: ""
-        val urls = inputData.getNullableStringArray(KEY_POST_URLS)?.requireNoNulls()
-        if (urls.isNullOrEmpty()) return Result.success()
+        val filePath = inputData.getString(KEY_POST_URLS) ?: return Result.failure(
+            workDataOf(
+                RESULT_DOWNLOAD_FILES to "media links not found"
+            )
+        )
+        val fileUrls = File(filePath)
+        if (!fileUrls.exists()) return Result.failure(
+            workDataOf(
+                RESULT_DOWNLOAD_FILES to "media links not found"
+            )
+        )
+        val urls = fileUrls.readLines()
         try {
             val downloads = mutableListOf<MediaResult>()
             for (url in urls) {
@@ -65,10 +76,14 @@ class DownloadWorker(
                     )
                 )
             }
+            val downloadResultFile =
+                File(context.cacheDir, "pending_result_" + UUID.randomUUID() + ".txt")
+            if (downloadResultFile.exists()) downloadResultFile.delete()
             val jsonData = json.encodeToString(downloads)
+            downloadResultFile.writeText(jsonData)
             return Result.success(
                 workDataOf(
-                    RESULT_DOWNLOAD_FILES to jsonData
+                    RESULT_DOWNLOAD_FILES to downloadResultFile.absolutePath
                 )
             )
         } catch (ex: Throwable) {
@@ -77,6 +92,8 @@ class DownloadWorker(
                     RESULT_DOWNLOAD_FILES to ex.localizedMessage
                 )
             )
+        } finally {
+            fileUrls.delete()
         }
     }
 }

@@ -65,7 +65,17 @@ class ImageCopyViewModel(
         CoroutineExceptionHandler { _, throwable ->
             when (throwable) {
                 is CancellationException -> throw throwable
-                else -> println("Error coroutine $throwable")
+                else -> {
+                    println("Error coroutine $throwable")
+                    imageCopyState = imageCopyState.copy(
+                        result = ResultMessage(
+                            R.string.result_message_error,
+                            TypeResult.ERROR,
+                            arrayOf(throwable.localizedMessage ?: "Unknown error")
+                        ),
+                        job = StatusJob.WAITING_JOB
+                    )
+                }
             }
         }
     private val mediaData: MutableList<MediaItem> = mutableListOf()

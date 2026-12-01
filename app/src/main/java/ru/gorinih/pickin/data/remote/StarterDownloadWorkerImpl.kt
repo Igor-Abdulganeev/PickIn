@@ -20,13 +20,15 @@ import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_KEY_FILE_URL
 import ru.gorinih.pickin.data.remote.models.DownloadState
 import ru.gorinih.pickin.data.storage.models.MediaResult
 import ru.gorinih.pickin.domain.remote.StarterDownloadWorker
+import java.io.File
+import java.util.UUID
 
 /**
  * Created by Igor Abdulganeev on 23.11.2026
  */
 
 class StarterDownloadWorkerImpl(
-    context: Context,
+    private val context: Context,
     private val json: Json
 ) : StarterDownloadWorker {
     private val workManager = WorkManager.getInstance(context)
@@ -36,12 +38,16 @@ class StarterDownloadWorkerImpl(
         authorName: String,
         authorNick: String
     ): Flow<DownloadState> {
+        val fileUrls = File(context.cacheDir, "pending_urls_" + UUID.randomUUID() + ".txt")
+        if (fileUrls.exists()) fileUrls.delete()
+        fileUrls.writeText(urls.joinToString("\n"))
+
         val request = OneTimeWorkRequestBuilder<DownloadWorker>()
             .setInputData(
                 workDataOf(
                     KEY_POST_AUTHOR to authorName,
                     KEY_POST_NICK to authorNick,
-                    KEY_POST_URLS to urls.toTypedArray()
+                    KEY_POST_URLS to fileUrls.absolutePath
                 )
             )
             .setConstraints(
@@ -70,14 +76,17 @@ class StarterDownloadWorkerImpl(
                     }
 
                     WorkInfo.State.SUCCEEDED -> {
-                        val rawJson = workInfo.outputData.getString(RESULT_DOWNLOAD_FILES)
-                        val files = if (!rawJson.isNullOrEmpty()) runCatching {
+                        val resultPath = workInfo.outputData.getString(RESULT_DOWNLOAD_FILES) ?: ""
+                        val files = File(resultPath)
+                        if (!files.exists()) emit(DownloadState.Success(emptyList()))
+                        val rawJson = files.readText()
+                        val listUrls = runCatching {
                             json.decodeFromString<List<MediaResult>>(
                                 rawJson
                             )
                         }.getOrDefault(emptyList())
-                        else emptyList()
-                        emit(DownloadState.Success(files))
+                        files.delete()
+                        emit(DownloadState.Success(listUrls))
                         false
                     }
 

@@ -48,7 +48,7 @@ class InstagramHtmlParser {
         val author = extractAuthor(post)
 
         return extractCarouselMedia(post)
-            .map { media -> parseCarouselItem(media, author)}
+            .map { media -> parseCarouselItem(media, author) }
     }
 
     private fun findPostJson(
@@ -111,7 +111,7 @@ class InstagramHtmlParser {
             null
         }
 
-     private fun findObjectWithCarousel(
+    private fun findObjectWithCarousel(
         element: JsonElement,
         shortcode: String
     ): CarouselSearchResult {
@@ -132,8 +132,9 @@ class InstagramHtmlParser {
                     ?.jsonPrimitive
                     ?.intOrNull
 
-                if ( code == shortcode &&
-                        (carousel != null || hasImageVersions || hasVideoVersions || hasDisplayUri || mediaType == 1 || mediaType == 2 || mediaType == 8)) {
+                if (code == shortcode &&
+                    (carousel != null || hasImageVersions || hasVideoVersions || hasDisplayUri || mediaType == 1 || mediaType == 2 || mediaType == 8)
+                ) {
                     return CarouselSearchResult.Found(element)
                 }
 
@@ -178,10 +179,11 @@ class InstagramHtmlParser {
     private fun extractAuthor(post: JsonObject): Pair<String?, String?> {
         val user = post["user"] as? JsonObject ?: return Pair(null, null)
 
-        return Pair(user["full_name"]
-            ?.jsonPrimitive
-            ?.contentOrNull
-            ?.takeIf { it.isNotBlank() },
+        return Pair(
+            user["full_name"]
+                ?.jsonPrimitive
+                ?.contentOrNull
+                ?.takeIf { it.isNotBlank() },
             user["username"]
                 ?.jsonPrimitive
                 ?.contentOrNull
@@ -205,16 +207,22 @@ class InstagramHtmlParser {
             ?.get("candidates") as? JsonArray
             ?: return extractDisplayUri(media)
 
-        val parsedCandidates = candidates
+        val filterCandidates = candidates.filter { it.toString().contains("?stp=dst-jpg_") }
+
+        val parsedCandidates = if (filterCandidates.isNotEmpty()) filterCandidates
             .mapNotNull { it.jsonObjectOrNull() }
+            .map { candidate -> candidate to extractCandidateSize(candidate) }
+        else candidates.mapNotNull { it.jsonObjectOrNull() }
             .map { candidate -> candidate to extractCandidateSize(candidate) }
 
         val resizedCandidates = parsedCandidates
             .filter { it.second != null }
-            .sortedBy { (_, size) -> size!!.first.toLong() * size.second.toLong() }
+            .sortedByDescending { (_, size) ->
+                (size?.first?.toLong() ?: 0) * (size?.second?.toLong() ?: 0L)
+            }
 
         val previewCandidate = resizedCandidates.firstOrNull { (_, size) ->
-            size!!.first >= 420
+            size != null && size.first <= 480
         }?.first
             ?: resizedCandidates.lastOrNull()?.first
             ?: parsedCandidates.firstOrNull()?.first
