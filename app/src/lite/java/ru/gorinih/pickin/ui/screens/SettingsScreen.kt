@@ -1,12 +1,23 @@
 package ru.gorinih.pickin.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.toImmutableList
 import ru.gorinih.pickin.R
 import ru.gorinih.pickin.ui.models.MediaDownload
@@ -14,6 +25,7 @@ import ru.gorinih.pickin.ui.models.TypeDownload
 import ru.gorinih.pickin.ui.theme.PickInTheme
 import ru.gorinih.pickin.ui.views.ChipPanelSelectTypeList
 import ru.gorinih.pickin.ui.views.DividerHorizontalTransparent
+import ru.gorinih.pickin.ui.views.ElevateButton
 
 /**
  * Created by Igor Abdulganeev on 21.10.2026
@@ -26,8 +38,10 @@ fun SettingsScreen(
     selectedAutoComplete: () -> Boolean,
     onClickDownloadType: (Int) -> Unit,
     onClickMediaType: (Int) -> Unit,
-    onClickAutoComplete: (Boolean) -> Unit
+    onClickAutoComplete: (Boolean) -> Unit,
+    onClickCache: () -> Unit
 ) {
+    val scrollState = rememberScrollState()
     val listOfDownloadTypes = listOf(
         stringResource(R.string.list_type_download_first),
         stringResource(R.string.list_type_download_second)
@@ -40,6 +54,7 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .verticalScroll(scrollState)
     ) {
 
         ChipPanelSelectTypeList(
@@ -73,6 +88,34 @@ fun SettingsScreen(
                 needIcon = true
             )
         }
+        DividerHorizontalTransparent()
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .border(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                    shape = RoundedCornerShape(size = 20.dp)
+                ),
+        ) {
+            ElevateButton(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                text = {
+                    Text(
+                        text = stringResource(R.string.button_text_cache_clear),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                onSavedClick = onClickCache
+            )
+        }
     }
 }
 
@@ -86,7 +129,8 @@ fun SettingsScreenPreview() {
             selectedAutoComplete = { true },
             onClickDownloadType = {},
             onClickMediaType = {},
-            onClickAutoComplete = {}
+            onClickAutoComplete = {},
+            onClickCache = {}
         )
     }
 }

@@ -114,6 +114,9 @@ fun LandscapeActivityScreen(
                     },
                     onClickAutoComplete = {
                         event(EventImageCopy.OnChangeAutoComplete(value = it))
+                    },
+                    onClickCache = {
+                        event(EventImageCopy.ClearCache)
                     }
                 )
             }

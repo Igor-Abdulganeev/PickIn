@@ -2,34 +2,28 @@ package ru.gorinih.pickin.data.remote
 
 import android.content.Context
 import androidx.work.Constraints
+import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
-import androidx.work.workDataOf
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.transformWhile
-import kotlinx.serialization.json.Json
-import ru.gorinih.pickin.ImageCopyViewModel.Companion.KEY_POST_AUTHOR
-import ru.gorinih.pickin.ImageCopyViewModel.Companion.KEY_POST_NICK
-import ru.gorinih.pickin.ImageCopyViewModel.Companion.KEY_POST_URLS
 import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_DOWNLOAD_FILES
 import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_KEY_FILE_IS_DONE
 import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_KEY_FILE_URL
 import ru.gorinih.pickin.data.remote.models.DownloadState
-import ru.gorinih.pickin.data.storage.models.MediaResult
 import ru.gorinih.pickin.domain.remote.StarterDownloadWorker
-import java.io.File
-import java.util.UUID
+import ru.gorinih.pickin.domain.remote.UrlsFileHelper
 
 /**
  * Created by Igor Abdulganeev on 23.11.2026
  */
 
 class StarterDownloadWorkerImpl(
-    private val context: Context,
-    private val json: Json
+    context: Context,
+    private val urlsFileHelper: UrlsFileHelper
 ) : StarterDownloadWorker {
     private val workManager = WorkManager.getInstance(context)
 
@@ -38,27 +32,25 @@ class StarterDownloadWorkerImpl(
         authorName: String,
         authorNick: String
     ): Flow<DownloadState> {
-        val fileUrls = File(context.cacheDir, "pending_urls_" + UUID.randomUUID() + ".txt")
-        if (fileUrls.exists()) fileUrls.delete()
-        fileUrls.writeText(urls.joinToString("\n"))
+        val listUrls = urls.map { "$authorName\u001F$authorNick\u001F$it" }
+        urlsFileHelper.appendUrls(listUrls)
 
         val request = OneTimeWorkRequestBuilder<DownloadWorker>()
-            .setInputData(
-                workDataOf(
-                    KEY_POST_AUTHOR to authorName,
-                    KEY_POST_NICK to authorNick,
-                    KEY_POST_URLS to fileUrls.absolutePath
-                )
-            )
             .setConstraints(
                 Constraints(
                     requiredNetworkType = NetworkType.CONNECTED
                 )
             )
             .build()
-        workManager.enqueue(request = request)
-        return workManager.getWorkInfoByIdFlow(request.id)
-            .filterNotNull()
+        workManager.enqueueUniqueWork(
+            request = request,
+            uniqueWorkName = UNIQUE_WORK_NAME,
+            existingWorkPolicy = ExistingWorkPolicy.KEEP
+        )
+        return workManager.getWorkInfosForUniqueWorkFlow(UNIQUE_WORK_NAME)
+            .mapNotNull { workInfos ->
+                workInfos.firstOrNull { !it.state.isFinished } ?: workInfos.lastOrNull()
+            }
             .transformWhile { workInfo ->
                 when (workInfo.state) {
                     WorkInfo.State.FAILED, WorkInfo.State.CANCELLED -> {
@@ -68,30 +60,26 @@ class StarterDownloadWorkerImpl(
                         false
                     }
 
-                    WorkInfo.State.RUNNING -> {
-                        val url = workInfo.progress.getString(RESULT_KEY_FILE_URL)
+                    WorkInfo.State.RUNNING, WorkInfo.State.ENQUEUED, WorkInfo.State.BLOCKED -> {
+                        val fullUrl = workInfo.progress.getString(RESULT_KEY_FILE_URL)
                         val isDone = workInfo.progress.getBoolean(RESULT_KEY_FILE_IS_DONE, false)
-                        if (!url.isNullOrEmpty()) emit(DownloadState.Progress(url, isDone))
+                        if (!fullUrl.isNullOrEmpty()) {
+                            val url = fullUrl.substringAfterLast("\u001F")
+                            if (url.isNotEmpty()) emit(DownloadState.Progress(url, isDone))
+                        }
                         true
                     }
 
                     WorkInfo.State.SUCCEEDED -> {
-                        val resultPath = workInfo.outputData.getString(RESULT_DOWNLOAD_FILES) ?: ""
-                        val files = File(resultPath)
-                        if (!files.exists()) emit(DownloadState.Success(emptyList()))
-                        val rawJson = files.readText()
-                        val listUrls = runCatching {
-                            json.decodeFromString<List<MediaResult>>(
-                                rawJson
-                            )
-                        }.getOrDefault(emptyList())
-                        files.delete()
+                        val listUrls = urlsFileHelper.consumeResults()
                         emit(DownloadState.Success(listUrls))
                         false
                     }
-
-                    else -> true
                 }
             }
+    }
+
+    companion object {
+        private const val UNIQUE_WORK_NAME = "media_download_queue"
     }
 }

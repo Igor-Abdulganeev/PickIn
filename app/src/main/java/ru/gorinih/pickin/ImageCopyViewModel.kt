@@ -16,15 +16,16 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import ru.gorinih.pickin.data.parsers.InstagramHtmlParser
 import ru.gorinih.pickin.data.parsers.models.CarouselSearchResult
-import ru.gorinih.pickin.domain.remote.StarterDownloadWorker
 import ru.gorinih.pickin.data.remote.WebLoader
 import ru.gorinih.pickin.data.remote.models.DownloadState
 import ru.gorinih.pickin.data.remote.models.NetworkResult
-import ru.gorinih.pickin.domain.storage.DataStoreRepository
 import ru.gorinih.pickin.data.storage.InstagramSessionManager
 import ru.gorinih.pickin.data.storage.InstagramStorage
 import ru.gorinih.pickin.data.storage.ShareManager
 import ru.gorinih.pickin.data.storage.models.SavedFile
+import ru.gorinih.pickin.domain.remote.StarterDownloadWorker
+import ru.gorinih.pickin.domain.remote.UrlsFileHelper
+import ru.gorinih.pickin.domain.storage.DataStoreRepository
 import ru.gorinih.pickin.ui.models.EventImageCopy
 import ru.gorinih.pickin.ui.models.MediaDownload
 import ru.gorinih.pickin.ui.models.MediaItem
@@ -49,6 +50,7 @@ class ImageCopyViewModel(
     private val session: InstagramSessionManager,
     private val shareManager: ShareManager,
     private val downloader: StarterDownloadWorker,
+    private val urlsFileHelper: UrlsFileHelper,
 ) : ViewModel() {
 
     var imageCopyState by mutableStateOf(
@@ -133,7 +135,13 @@ class ImageCopyViewModel(
             is EventImageCopy.RotateVisibilityPreview -> rotateVisibilityPreview()
             is EventImageCopy.RotateVisibilityInput -> rotateVisibilityInput()
             is EventImageCopy.ShareMedia -> shareData(event.url)
+            is EventImageCopy.ClearCache -> clearCache()
         }
+    }
+
+    private fun clearCache() {
+        storage.clearShare()
+        urlsFileHelper.clear()
     }
 
     private fun shareData(url: String) {
@@ -500,9 +508,11 @@ class ImageCopyViewModel(
     }
 
     companion object {
-        const val KEY_POST_AUTHOR = "inst.key.post.author"
-        const val KEY_POST_NICK = "inst.key.post.nick"
-        const val KEY_POST_URLS = "inst.key.post.urls"
+        /*
+                const val KEY_POST_AUTHOR = "inst.key.post.author"
+                const val KEY_POST_NICK = "inst.key.post.nick"
+                const val KEY_POST_URLS = "inst.key.post.urls"
+        */
 
         const val RESULT_KEY_FILE_URL = "inst.result.key.file.url"
         const val RESULT_KEY_FILE_IS_DONE = "inst.result.key.file.is.done"
