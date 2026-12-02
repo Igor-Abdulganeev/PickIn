@@ -262,6 +262,15 @@ fun HelpScreen() {
 
         }
         Text(
+            text = stringResource(R.string.help_text_clear_cache),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Justify
+        )
+        Text(
             text = stringResource(R.string.help_text_difference),
             modifier = Modifier
                 .fillMaxWidth()

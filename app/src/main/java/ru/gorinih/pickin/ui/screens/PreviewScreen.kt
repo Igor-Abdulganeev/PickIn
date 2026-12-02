@@ -95,8 +95,9 @@ fun PreviewScreen(
                             if (job() == StatusJob.WAITING_JOB)
                                 onClickMedia(previewUrl)
                         },
-                        onShare = { url ->
-                            if (job() == StatusJob.WAITING_JOB && onShareMedia != null) {
+                        onShare = if (onShareMedia == null) null
+                        else { url ->
+                            if (job() == StatusJob.WAITING_JOB) {
                                 onShareMedia(url)
                             }
                         }

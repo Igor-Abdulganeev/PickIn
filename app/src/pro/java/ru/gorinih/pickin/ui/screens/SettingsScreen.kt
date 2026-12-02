@@ -202,7 +202,7 @@ fun SettingsScreen(
             )
         }
         DividerHorizontalTransparent()
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -212,13 +212,22 @@ fun SettingsScreen(
                     shape = RoundedCornerShape(size = 20.dp)
                 ),
         ) {
+            Text(
+                text = stringResource(R.string.header_clear_cache_label),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 32.dp),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleMedium,
+            )
+
             ElevateButton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 8.dp, vertical = 8.dp),
                 text = {
                     Text(
-                        text = stringResource(R.string.button_text_cache_clear),
+                        text = stringResource(R.string.button_text_clear),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontWeight = FontWeight.SemiBold
                         ),

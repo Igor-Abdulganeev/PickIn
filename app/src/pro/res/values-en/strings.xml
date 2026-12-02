@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">PickIn Pro</string>
+    <string name="header_auth_label">Instagram Sign-In:</string>
+    <string name="text_auth_done">Signed in to Instagram</string>
+    <string name="text_auth_cancel">Not signed in</string>
+    <string name="list_auth_first">Refresh</string>
+    <string name="list_auth_second">Sign Out</string>
+    <string name="help_text_restriction">\tPosts and Reels are supported (Stories are not supported).\n\tPrivate posts are available after signing in to your Instagram account. To sign in, open Settings, find the Instagram Sign-In section, tap Refresh, and log in to your account.\n\tYou can remove your account data at any time by tapping Sign Out. If your session expires and private posts are no longer accessible, tap Refresh to sign in again.</string>
+    <string name="help_text_preview">\tIn Preview mode, you can tap a file to select it for downloading, long-press an image to view it enlarged, or share the media directly with another app.\nThe media type is shown above each thumbnail:</string>
+
+</resources>

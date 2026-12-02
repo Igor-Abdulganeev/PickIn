@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">PickIn</string>
+    <string name="help_text_restriction">\tOnly public posts and Reels are supported (Stories are not supported).\n\tInstagram sign-in is not available in PickIn Lite. To download posts from private profiles, install the free PickIn Pro version.</string>
+    <string name="help_text_preview">\tIn Preview mode, you can tap a file to select it for downloading or long-press an image to view it enlarged.\nThe media type is shown above each thumbnail:</string>
+</resources>
