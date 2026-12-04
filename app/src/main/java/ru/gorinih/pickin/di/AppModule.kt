@@ -45,6 +45,7 @@ val appModule = module {
             session = get(),
             shareManager = get(),
             downloader = get(),
+            urlsFileHelper = get()
         )
     }
 

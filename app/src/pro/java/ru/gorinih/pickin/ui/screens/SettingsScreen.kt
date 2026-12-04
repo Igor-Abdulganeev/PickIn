@@ -1,14 +1,16 @@
 package ru.gorinih.pickin.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -18,7 +20,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -31,7 +32,6 @@ import org.koin.compose.koinInject
 import ru.gorinih.pickin.R
 import ru.gorinih.pickin.data.remote.AuthWebView
 import ru.gorinih.pickin.data.remote.InstagramSessionHandler
-import ru.gorinih.pickin.data.remote.models.InstagramSession
 import ru.gorinih.pickin.ui.models.MediaDownload
 import ru.gorinih.pickin.ui.models.TypeDownload
 import ru.gorinih.pickin.ui.theme.PickInTheme
@@ -51,10 +51,12 @@ fun SettingsScreen(
     selectedAutoComplete: () -> Boolean,
     onClickDownloadType: (Int) -> Unit,
     onClickMediaType: (Int) -> Unit,
-    onClickAutoComplete: (Boolean) -> Unit
+    onClickAutoComplete: (Boolean) -> Unit,
+    onClickCache: () -> Unit
 ) {
     val sessionManager = koinInject<InstagramSessionHandler>()
     val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
     val listOfDownloadTypes = listOf(
         stringResource(R.string.list_type_download_first),
         stringResource(R.string.list_type_download_second),
@@ -68,6 +70,7 @@ fun SettingsScreen(
     Column(
         modifier = Modifier
             .fillMaxWidth()
+            .verticalScroll(scrollState)
     ) {
         Column(
             modifier = Modifier
@@ -87,9 +90,9 @@ fun SettingsScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)
             )
-             Text(
+            Text(
                 text = if (sessionManager.isSession) stringResource(R.string.text_auth_done)
-                 else stringResource(R.string.text_auth_cancel),
+                else stringResource(R.string.text_auth_cancel),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     color = if (sessionManager.isSession) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.error,
@@ -189,7 +192,7 @@ fun SettingsScreen(
         ) {
             ChipPanelSelectTypeList(
                 selected = {
-                    if(selectedAutoComplete()) 0 else 100
+                    if (selectedAutoComplete()) 0 else 100
                 },
                 textChips = listOf(stringResource(R.string.setting_key_auto_complete)).toImmutableList(),
                 onClick = {
@@ -198,6 +201,44 @@ fun SettingsScreen(
                 needIcon = true
             )
         }
+        DividerHorizontalTransparent()
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .border(
+                    width = 1.dp,
+                    color = MaterialTheme.colorScheme.outlineVariant,
+                    shape = RoundedCornerShape(size = 20.dp)
+                ),
+        ) {
+            Text(
+                text = stringResource(R.string.header_clear_cache_label),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 32.dp),
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleMedium,
+            )
+
+            ElevateButton(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 8.dp),
+                text = {
+                    Text(
+                        text = stringResource(R.string.button_text_clear),
+                        style = MaterialTheme.typography.bodyMedium.copy(
+                            fontWeight = FontWeight.SemiBold
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                },
+                onSavedClick = onClickCache
+            )
+        }
+
     }
 }
 
@@ -211,7 +252,8 @@ fun SettingsScreenPreview() {
             selectedAutoComplete = { true },
             onClickDownloadType = {},
             onClickMediaType = {},
-            onClickAutoComplete = {}
+            onClickAutoComplete = {},
+            onClickCache = {}
         )
     }
 }

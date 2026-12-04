@@ -66,7 +66,8 @@ class ImageCopyActivity : ComponentActivity() {
                 val viewModel: ImageCopyViewModel = koinViewModel()
                 val imageCopyState = viewModel.imageCopyState
                 val configuration = LocalConfiguration.current
-                val orientationLandscape: Boolean = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+                val orientationLandscape: Boolean =
+                    configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
                 var selectedPreviewUrl by rememberSaveable { mutableStateOf("") }
                 var transitionPreviewUrl by remember { mutableStateOf<String?>(null) }
                 var closingPreviewUrl by remember { mutableStateOf<String?>(null) }
@@ -167,14 +168,6 @@ class ImageCopyActivity : ComponentActivity() {
                                         .fillMaxSize()
                                         .padding(innerPadding)
                                 ) {
-/*
-                        InstagramScreen(
-                            saveHtml = {html ->
-                                viewModel.sHtml(html)
-                            }
-                        )
-*/
-
                                     when (orientationLandscape) {
                                         true -> LandscapeActivityScreen(
                                             imageCopyState = imageCopyState,
@@ -214,7 +207,10 @@ class ImageCopyActivity : ComponentActivity() {
                                                 ),
                                             contentAlignment = Alignment.Center
                                         ) {
-                                            val shareModifier = if (orientationLandscape) Modifier.fillMaxHeight(0.9f) else Modifier.fillMaxWidth(0.9f)
+                                            val shareModifier =
+                                                if (orientationLandscape) Modifier.fillMaxHeight(
+                                                    0.9f
+                                                ) else Modifier.fillMaxWidth(0.9f)
                                             AsyncImage(
                                                 model = ImageRequest.Builder(context)
                                                     .data(imageUrl)
@@ -222,7 +218,7 @@ class ImageCopyActivity : ComponentActivity() {
                                                     .crossfade(false)
                                                     .build(),
                                                 contentDescription = null,
-                                                contentScale = if(orientationLandscape) ContentScale.FillHeight else ContentScale.FillWidth,
+                                                contentScale = if (orientationLandscape) ContentScale.FillHeight else ContentScale.FillWidth,
                                                 modifier = shareModifier
                                                     .sharedElement(
                                                         sharedContentState = rememberSharedContentState(

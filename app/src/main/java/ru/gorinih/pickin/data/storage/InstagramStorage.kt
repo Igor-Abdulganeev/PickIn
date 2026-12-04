@@ -13,11 +13,8 @@ import io.ktor.utils.io.ByteReadChannel
 import io.ktor.utils.io.readAvailable
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import ru.gorinih.pickin.data.storage.models.DownloadResult
-import ru.gorinih.pickin.data.storage.models.MediaResult
-import java.io.File
 import java.io.OutputStream
 
 /**
@@ -29,17 +26,11 @@ class InstagramStorage(
     private val httpClient: HttpClient
 ) {
 
-    fun saveHtmlToFile(html: String): File {
-        val file = File(context.filesDir, "instagram_response_${System.currentTimeMillis()}.html")
-        file.writeText(html, Charsets.UTF_8)
-        return file
-    }
-
     suspend fun takeFileForShare(url: String): DownloadResult = downloadFile(
-            url = url,
-            authorName = SHARE_DIR,
-            authorNick = ""
-        )
+        url = url,
+        authorName = SHARE_DIR,
+        authorNick = ""
+    )
 
     fun clearShare() {
         val contentResolver = context.contentResolver ?: return
@@ -51,7 +42,8 @@ class InstagramStorage(
             contentResolver.delete(collection, selection, selectionArgs)
         } catch (ex: CancellationException) {
             throw ex
-        } catch (_: Throwable) {}
+        } catch (_: Throwable) {
+        }
     }
 
     suspend fun downloadFile(url: String, authorName: String, authorNick: String): DownloadResult {
@@ -111,7 +103,7 @@ class InstagramStorage(
             DownloadResult.DownloadError(errorMessage = ex.localizedMessage)
         } finally {
             if (!isDownloaded) {
-                contentResolver.delete(fileUri,null)
+                contentResolver.delete(fileUri, null)
             }
         }
     }
@@ -121,7 +113,7 @@ class InstagramStorage(
             val buffer = ByteArray(16254)
             while (!channel.isClosedForRead) {
                 val bytes = channel.readAvailable(buffer)
-                if(bytes>0)  {
+                if (bytes > 0) {
                     outStream.write(buffer, 0, bytes)
                 }
             }

@@ -262,7 +262,7 @@ fun HelpScreen() {
 
         }
         Text(
-            text = stringResource(R.string.help_text_difference),
+            text = stringResource(R.string.help_text_clear_cache),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp, vertical = 4.dp),
@@ -270,6 +270,26 @@ fun HelpScreen() {
             style = MaterialTheme.typography.bodyMedium,
             textAlign = TextAlign.Justify
         )
+        Text(
+            text = stringResource(R.string.help_text_history),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Justify
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.help_text_restrictions),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Justify
+        )
+
         Spacer(modifier = Modifier.height(8.dp))
         Text(
             text = buildAnnotatedString {
@@ -314,6 +334,8 @@ fun SampleShareLink() {
     val sharePost = remember { Animatable(1f) }
     val shareLink = remember { Animatable(1f) }
     val shareApp = remember { Animatable(1f) }
+    val url = stringResource(R.string.help_label_url)
+
     suspend fun animationButton(pulsar: Animatable<Float, AnimationVector1D>) {
         repeat(3) {
             pulsar.animateTo(
@@ -867,7 +889,7 @@ fun SampleShareLink() {
                     .clip(shape = RoundedCornerShape(5.dp))
                     .border(width = 1.dp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     .background(color = MaterialTheme.colorScheme.background),
-                url = { " https://www.instagram.com/" },
+                url = { url },
                 job = { StatusJob.DOWNLOAD_POST },
                 result = {
                     ResultMessage(

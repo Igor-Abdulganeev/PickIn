@@ -1,7 +1,6 @@
 package ru.gorinih.pickin.data.remote
 
 import android.annotation.SuppressLint
-import android.util.Log
 import io.ktor.client.HttpClient
 import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.network.sockets.SocketTimeoutException
@@ -28,24 +27,6 @@ class WebLoader(
     suspend fun loadPage(url: String): NetworkResult<PageResult> = try {
         val response = httpClient.get(url)
         val html = response.bodyAsText()
-
-        Log.i("Instagram", "Final URL: ${response.request.url}")
-        Log.i("Instagram", "HTTP: ${response.status.value}")
-        Log.i("Instagram", "HTML length: ${html.length}")
-        Log.i(
-            "Instagram",
-            "Contains media JSON: ${
-                html.contains("xdt_api__v1__media__shortcode__web_info")
-            }"
-        )
-        Log.i(
-            "Instagram",
-            "Contains carousel: ${html.contains("carousel_media")}"
-        )
-        Log.i(
-            "Instagram",
-            "Contains error page: ${html.contains("PolarisErrorRoot")}"
-        )
 
         if (!response.status.isSuccess()) {
             NetworkResult.HttpError(
