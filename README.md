@@ -1,4 +1,7 @@
-# PickIn
+<h1>
+  <img src="https://github.com/user-attachments/assets/f989c527-c9da-4e67-85c9-b6c7e4f36b9a" alt="ic_launcher_1024_rounded" width="48" height="48" align="absmiddle" />
+  PickIn
+</h1>
 
 **PickIn** is an Android application for downloading photos and videos from Instagram posts and Reels.
 
@@ -9,12 +12,11 @@ Two versions are available: **Lite** and **Pro**. Both are free and provide the 
 ## Screenshots
 
 <table>
-  <tr><img width="200" alt="PickInScreenshots1" src="https://github.com/user-attachments/assets/0b3832eb-2a11-4e5c-9ee4-dbc5e3d545a3" />
-
-    <td><img src="https://github.com/user-attachments/assets/07efcb90-dc9f-47b3-a225-bd7b82d57c4f" width="200" alt="холст_1"></td>
-    <td><img src="https://github.com/user-attachments/assets/4684f2b5-1219-48d9-8d37-57689923f34f" width="200" alt="холст_2"></td>
-    <td><img src="https://github.com/user-attachments/assets/3d708eeb-947d-42b1-8105-4e71209fc62f" width="200" alt="холст_3"></td>
-    <td><img src="https://github.com/user-attachments/assets/0119ad50-a6ab-4abd-a57c-22bae81a0f72" width="200" alt="холст_4"></td>
+<tr>
+  <td><img width="300" alt="PickInScreenshots1" src="https://github.com/user-attachments/assets/cc968138-90ad-43b6-abdb-b0096c4e10f1" /></td>
+  <td><img width="300" alt="PickInScreenshots2" src="https://github.com/user-attachments/assets/98740924-03a6-45ab-bf50-34598e9ed837" /></td>
+  <td><img width="300" alt="PickInScreenshots3" src="https://github.com/user-attachments/assets/1d43ae16-c733-4bc9-a4fe-166efa3f5148" /></td>
+  <td><img width="300" alt="PickInScreenshots4" src="https://github.com/user-attachments/assets/6ccc16a7-023a-4ccb-82d0-26937535200f" /></td>
   </tr>
 </table>
 
@@ -170,6 +172,6 @@ Users are responsible for complying with Instagram's terms of service, applicabl
 
 ## License
 
+
 © 2026 GorInIh. All rights reserved.
 
-The source code is available on [GitHub](https://github.com/Igor-Abdulganeev/PickIn).
