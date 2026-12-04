@@ -1,73 +1,67 @@
 <resources>
-    <string name="button_text_waiting_auto">Загрузить публикацию</string>
-    <string name="button_text_waiting_manual">Обработать публикацию</string>
-    <string name="button_text_download_post">Загрузка страницы</string>
-    <string name="button_text_download_media">Загрузка файлов</string>
-    <string name="button_text_research">Обработка страницы</string>
-    <string name="header_type_download_label">При вставке адреса:</string>
-    <string name="header_media_download_label">Что скачивать:</string>
-    <string name="header_clear_cache_label">Очистка служебных файлов</string>
-    <string name="list_type_download_first">Автоскачивание</string>
-    <string name="list_type_download_second">Предпросмотр</string>
-    <string name="list_media_download_first">Все</string>
-    <string name="list_media_download_second">Фото</string>
-    <string name="list_media_download_third">Видео</string>
-    <string name="setting_key_auto_complete">Автообработка публикации</string>
-    <string name="button_text_selected_download">Загрузить выбранное</string>
-    <string name="button_text_clear">Очистить</string>
-    <string name="edit_text_label">введите адрес</string>
-    <string name="header_status_label">Статус:</string>
-    <string name="button_text_settings">Настройки</string>
-    <string name="button_text_help">Помощь</string>
-    <string name="count_selected_label">Выбрано файлов для загрузки: %1$s</string>
+    <string name="button_text_waiting_auto">Download Post</string>
+    <string name="button_text_waiting_manual">Process Post</string>
+    <string name="button_text_download_post">Loading page</string>
+    <string name="button_text_download_media">Downloading files</string>
+    <string name="button_text_research">Processing page</string>
+    <string name="header_type_download_label">When a link is entered:</string>
+    <string name="header_media_download_label">Content to download:</string>
+    <string name="header_clear_cache_label">App Support Files</string>
+    <string name="list_type_download_first">Auto Download</string>
+    <string name="list_type_download_second">Preview</string>
+    <string name="list_media_download_first">All</string>
+    <string name="list_media_download_second">Photos</string>
+    <string name="list_media_download_third">Videos</string>
+    <string name="setting_key_auto_complete">Process posts automatically</string>
+    <string name="button_text_selected_download">Download Selected</string>
+    <string name="button_text_clear">Clear</string>
+    <string name="edit_text_label">Enter a link</string>
+    <string name="header_status_label">Status:</string>
+    <string name="button_text_settings">Settings</string>
+    <string name="button_text_help">Help</string>
+    <string name="count_selected_label">Files selected for download: %1$s</string>
 
-    <string name="result_message_start">Введите адрес публикации</string>
-    <string name="result_message_founded">Найдено файлов %1$s, скачиваем %2$s</string>
-    <string name="result_message_downloaded">Скачано файлов %1$s из %2$s</string>
-    <string name="result_message_download_post">Скачиваем пост</string>
-    <string name="result_message_looking_for_media">Ищем ссылки на медиа</string>
-    <string name="result_message_not_founded_media">Не удалось найти ссылки</string>
-    <string name="result_message_adult">У публикации возрастные ограничения</string>
-    <string name="result_message_founded_media">Найдено файлов %1$s ( фото - %2$s, видео - %3$s )</string>
-    <string name="result_message_error">Ошибка: %1$s</string>
-    <string name="result_message_unknown_error">Неизвестная ошибка, попробуйте еще раз</string>
-    <string name="result_message_error_url">Введите корректный адрес</string>
-    <string name="result_message_error_time">Запрос не вернул результат за отведенное время</string>
+    <string name="result_message_start">Enter a post link</string>
+    <string name="result_message_founded">Found %1$s files. Downloading %2$s</string>
+    <string name="result_message_downloaded">Downloaded %1$s of %2$s files</string>
+    <string name="result_message_download_post">Downloading post</string>
+    <string name="result_message_looking_for_media">Looking for media links</string>
+    <string name="result_message_not_founded_media">No media links found</string>
+    <string name="result_message_adult">This post has age restrictions</string>
+    <string name="result_message_founded_media">Found %1$s files (photos: %2$s, videos: %3$s)</string>
+    <string name="result_message_error">Error: %1$s</string>
+    <string name="result_message_unknown_error">Something went wrong. Please try again.</string>
+    <string name="result_message_error_url">Please enter a valid link</string>
+    <string name="result_message_error_time">The request timed out without returning a result</string>
 
-    <string name="help_label_find">Поиск</string>
+    <string name="help_label_find">Search</string>
     <string name="help_label_count_like">14</string>
-    <string name="help_label_share">Поделиться</string>
-    <string name="help_label_add_history">Добавить в историю</string>
-    <string name="help_label_copy">Копировать ссылку</string>
-    <string name="help_label_cancel">Отмена</string>
-    <string name="help_label_edit">Копировать</string>
-    <string name="help_label_url">https://www.instagram.com/p/</string>
+    <string name="help_label_share">Share</string>
+    <string name="help_label_add_history">Add to story</string>
+    <string name="help_label_copy">Copy link</string>
+    <string name="help_label_cancel">Cancel</string>
+    <string name="help_label_edit">Copy</string>
+    <string name="help_label_url">https://.../p/gHf4rlfc</string>
 
     <string name="help_app_name">PickIn</string>
-    <string name="help_version">версия %1$s %2$s</string>
-    <string name="help_text_about">Приложение предназначено для скачивания фото и видео из Instagram.</string>
-    <string name="help_text_vpn_warning">Внимание!</string>
-    <string name="help_text_vpn">Приложение не является VPN и не обходит блокировки. Если в вашем регионе ограничен доступ к Instagram, включите сторонний VPN-сервис перед началом работы.</string>
-    <string name="help_text_share">\tЧтобы скачать публикацию, вставьте ссылку на неё в поле ввода вручную или отправьте её через кнопку «Поделиться» в самом Instagram:</string>
-    <string name="help_text_save">\tСкачанные файлы сохраняются в папку «Загрузки» (Download/PickInSave/). Для каждого автора создаётся отдельный подкаталог, название которого состоит из его логина (без @) и имени профиля (например: Download/PickInSave/ivanov (Иван Иванов)/).</string>
-    <string name="help_text_setting">\tВ настройках можно выбрать режим работы при вставке ссылки — «Автоскачивание» или «Предпросмотр».</string>
-    <string name="help_text_setting_auto">\t«Автоскачивание» — сразу скачивает все найденные медиафайлы. Дополнительно можно выбрать тип загружаемого контента:
-    \n• «Все» — скачиваются и фото, и видео;
-    \n• «Фото» — только фотографии;
-    \n• «Видео» — только видео.</string>
-    <string name="help_text_setting_manual">\t«Предпросмотр» — сначала загружает миниатюры всех файлов из публикации, чтобы вы могли выбрать нужные. Дополнительно в настройках можно отключить автообработку: тогда загрузка превью начнётся только после нажатия кнопки «Обработать публикацию».</string>
-    <string name="help_text_difference">\tОбе версии приложения (Lite и Pro) бесплатны. В версии Pro дополнительно доступно:
-    \n1) авторизация в Instagram для скачивания закрытых публикаций;
-    \n2) отправка фото и видео в другие приложения (например, в мессенджеры) без сохранения.</string>
-    <string name="help_text_preview_photo">\tДля фотографий:</string>
-    <string name="help_text_preview_video">\tДля видео:</string>
-    <string name="help_text_clear_cache">\tОчистка служебных файлов удаляет внутренние служебные данные если возникнет критический сбой приложения.</string>
+    <string name="help_version">Version %1$s %2$s</string>
+    <string name="help_text_about">PickIn lets you download photos and videos from Instagram* posts and Reels.</string>
+    <string name="help_text_vpn_warning">Please note!</string>
+    <string name="help_text_vpn">PickIn is not a VPN and does not bypass regional restrictions. If Instagram* access is restricted in your region, connect to a third-party VPN service before using the app.</string>
+    <string name="help_text_share">\tTo download a post, enter its link in the input field or share it directly from Instagram* using the Share button:</string>
+    <string name="help_text_save">\tDownloaded files are saved to the Downloads folder (Download/PickInSave/). A separate subfolder is created for each author, named after their username (without @) and profile name. For example: Download/PickInSave/ivanov (Ivan Ivanov)/.</string>
+    <string name="help_text_setting">\tIn Settings, you can choose what happens when you enter a link: Auto Download or Preview.</string>
+    <string name="help_text_setting_auto">\tAuto Download immediately downloads all media found in the post. You can also choose which types of content to download:\n• All — downloads both photos and videos;\n• Photos — downloads photos only;\n• Videos — downloads videos only.</string>
+    <string name="help_text_setting_manual">\tPreview loads thumbnails of all media in the post first, so you can choose which files you want. You can also turn off automatic processing in Settings. When this option is disabled, previews are loaded only after you tap the Process Post button.</string>
+    <string name="help_text_preview_photo">\tFor photos:</string>
+    <string name="help_text_preview_video">\tFor videos:</string>
+    <string name="help_text_clear_cache">\tClearing service files removes internal files used by the app to exchange data between its components. You can use this option if the app encounters a critical error.</string>
+    <string name="help_text_restrictions">* — This is a product of Meta Platforms, Inc., whose activities are recognized as extremist and prohibited in the Russian Federation.</string>
 
-
-    <string name="about_code_description">"Исходный код доступен на "</string>
+    <string name="about_code_description">"Source code is available on "</string>
     <string name="about_code_url">https://github.com/Igor-Abdulganeev/PickIn</string>
     <string name="about_code_name">GitHub</string>
-    <string name="about_copyright">© 2026 GorInIh. Все права защищены.</string>
-    <string name="button_text_share">Поделиться медиа</string>
+    <string name="about_copyright">© 2026 GorInIh. All rights reserved.</string>
+    <string name="button_text_share">Share Media</string>
 
 </resources>

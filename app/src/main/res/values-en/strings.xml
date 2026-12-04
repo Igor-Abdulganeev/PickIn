@@ -41,22 +41,22 @@
     <string name="help_label_copy">Copy link</string>
     <string name="help_label_cancel">Cancel</string>
     <string name="help_label_edit">Copy</string>
-    <string name="help_label_url">https://www.instagram.com/p/</string>
+    <string name="help_label_url">https://.../p/gHf4rlfc</string>
 
     <string name="help_app_name">PickIn</string>
     <string name="help_version">Version %1$s %2$s</string>
-    <string name="help_text_about">PickIn lets you download photos and videos from Instagram posts and Reels.</string>
+    <string name="help_text_about">PickIn lets you download photos and videos from Instagram* posts and Reels.</string>
     <string name="help_text_vpn_warning">Please note!</string>
-    <string name="help_text_vpn">PickIn is not a VPN and does not bypass regional restrictions. If Instagram access is restricted in your region, connect to a third-party VPN service before using the app.</string>
-    <string name="help_text_share">\tTo download a post, enter its link in the input field or share it directly from Instagram using the Share button:</string>
+    <string name="help_text_vpn">PickIn is not a VPN and does not bypass regional restrictions. If Instagram* access is restricted in your region, connect to a third-party VPN service before using the app.</string>
+    <string name="help_text_share">\tTo download a post, enter its link in the input field or share it directly from Instagram* using the Share button:</string>
     <string name="help_text_save">\tDownloaded files are saved to the Downloads folder (Download/PickInSave/). A separate subfolder is created for each author, named after their username (without @) and profile name. For example: Download/PickInSave/ivanov (Ivan Ivanov)/.</string>
     <string name="help_text_setting">\tIn Settings, you can choose what happens when you enter a link: Auto Download or Preview.</string>
     <string name="help_text_setting_auto">\tAuto Download immediately downloads all media found in the post. You can also choose which types of content to download:\n• All — downloads both photos and videos;\n• Photos — downloads photos only;\n• Videos — downloads videos only.</string>
     <string name="help_text_setting_manual">\tPreview loads thumbnails of all media in the post first, so you can choose which files you want. You can also turn off automatic processing in Settings. When this option is disabled, previews are loaded only after you tap the Process Post button.</string>
-    <string name="help_text_difference">\tBoth versions of PickIn (Lite and Pro) are free. PickIn Pro also includes:\n1) Instagram sign-in, allowing you to access private posts you are authorized to view;\n2) the ability to share photos and videos with other apps (such as messaging apps) without saving them to your device first.</string>
     <string name="help_text_preview_photo">\tFor photos:</string>
     <string name="help_text_preview_video">\tFor videos:</string>
     <string name="help_text_clear_cache">\tClearing service files removes internal files used by the app to exchange data between its components. You can use this option if the app encounters a critical error.</string>
+    <string name="help_text_restrictions">* — This is a product of Meta Platforms, Inc., whose activities are recognized as extremist and prohibited in the Russian Federation.</string>
 
     <string name="about_code_description">"Source code is available on "</string>
     <string name="about_code_url">https://github.com/Igor-Abdulganeev/PickIn</string>

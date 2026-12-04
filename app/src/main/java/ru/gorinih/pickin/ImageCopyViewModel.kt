@@ -85,12 +85,6 @@ class ImageCopyViewModel(
     private val sharedData: MutableMap<String, SavedFile> = mutableMapOf()
     private val downloadedData: MutableSet<String> = mutableSetOf()
 
-    fun sHtml(html: String) {
-        val file = storage.saveHtmlToFile(html)
-        println("InstagramWeb HTML saved: ${file.absolutePath}")
-        println("InstagramWeb HTML size: ${file.length()} bytes")
-    }
-
     init {
         viewModelScope.launch(Dispatchers.Main + coroutineExceptionHandler) {
             session.restoreSession()
