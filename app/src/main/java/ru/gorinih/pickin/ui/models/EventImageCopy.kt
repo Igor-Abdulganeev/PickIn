@@ -19,4 +19,5 @@ sealed interface EventImageCopy {
     data class SelectData(val previewUrl: String): EventImageCopy
     data class ClearData(val url: String = ""): EventImageCopy
     data class ShareMedia(val url: String): EventImageCopy
+    data object ClearCache : EventImageCopy
 }

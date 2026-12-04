@@ -4,16 +4,13 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
-import kotlinx.serialization.json.Json
-import ru.gorinih.pickin.ImageCopyViewModel.Companion.KEY_POST_AUTHOR
-import ru.gorinih.pickin.ImageCopyViewModel.Companion.KEY_POST_NICK
-import ru.gorinih.pickin.ImageCopyViewModel.Companion.KEY_POST_URLS
 import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_DOWNLOAD_FILES
 import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_KEY_FILE_IS_DONE
 import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_KEY_FILE_URL
 import ru.gorinih.pickin.data.storage.InstagramStorage
 import ru.gorinih.pickin.data.storage.models.DownloadResult
 import ru.gorinih.pickin.data.storage.models.MediaResult
+import ru.gorinih.pickin.domain.remote.UrlsFileHelper
 
 /**
  * Created by Igor Abdulganeev on 23.11.2026
@@ -23,60 +20,66 @@ class DownloadWorker(
     context: Context,
     params: WorkerParameters,
     private val storage: InstagramStorage,
-    private val json: Json,
+    private val urlsFileHelper: UrlsFileHelper,
 ) : CoroutineWorker(appContext = context, params = params) {
     override suspend fun doWork(): Result {
+        val downloads = mutableListOf<MediaResult>()
+        while (true) {
+            val urls = urlsFileHelper.readUrls()
+            if (urls.isEmpty()) break
 
-        val author = inputData.getString(KEY_POST_AUTHOR) ?: ""
-        val nick = inputData.getString(KEY_POST_NICK) ?: ""
-        val urls = inputData.getNullableStringArray(KEY_POST_URLS)?.requireNoNulls()
-        if (urls.isNullOrEmpty()) return Result.success()
-        try {
-            val downloads = mutableListOf<MediaResult>()
-            for (url in urls) {
-                val result = storage.downloadFile(url, author, nick)
-                val isDone = result is DownloadResult.DownloadSuccess
-                val file: MediaResult =
-                    when (result) {
-                        is DownloadResult.DownloadCancel -> MediaResult(
-                            file = url,
-                            uri = null,
-                            type = null
-                        )
+            try {
+                for (fullUrl in urls) {
+                    val names = fullUrl.substringBeforeLast("\u001F")
+                    val author = names.substringBefore("\u001F")
+                    val nick = names.substringAfter("\u001F")
+                    val url = fullUrl.substringAfterLast("\u001F")
 
-                        is DownloadResult.DownloadError -> MediaResult(
-                            file = url,
-                            uri = null,
-                            errorMessage = result.errorMessage ?: "",
-                            type = null
-                        )
+                    val result = storage.downloadFile(
+                        url,
+                        author,
+                        nick
+                    )
+                    val isDone = result is DownloadResult.DownloadSuccess
+                    val file: MediaResult =
+                        when (result) {
+                            is DownloadResult.DownloadCancel -> MediaResult(
+                                file = url,
+                                uri = null,
+                                type = null
+                            )
 
-                        is DownloadResult.DownloadSuccess -> MediaResult(
-                            file = url,
-                            uri = result.fileUri,
-                            type = result.fileType
+                            is DownloadResult.DownloadError -> MediaResult(
+                                file = url,
+                                uri = null,
+                                errorMessage = result.errorMessage ?: "",
+                                type = null
+                            )
+
+                            is DownloadResult.DownloadSuccess -> MediaResult(
+                                file = url,
+                                uri = result.fileUri,
+                                type = result.fileType
+                            )
+                        }
+                    urlsFileHelper.removeUrl(fullUrl)
+                    downloads.add(file)
+                    setProgress(
+                        workDataOf(
+                            RESULT_KEY_FILE_URL to fullUrl,
+                            RESULT_KEY_FILE_IS_DONE to isDone
                         )
-                    }
-                downloads.add(file)
-                setProgress(
+                    )
+                }
+            } catch (ex: Throwable) {
+                return Result.failure(
                     workDataOf(
-                        RESULT_KEY_FILE_URL to url,
-                        RESULT_KEY_FILE_IS_DONE to isDone
+                        RESULT_DOWNLOAD_FILES to ex.localizedMessage
                     )
                 )
             }
-            val jsonData = json.encodeToString(downloads)
-            return Result.success(
-                workDataOf(
-                    RESULT_DOWNLOAD_FILES to jsonData
-                )
-            )
-        } catch (ex: Throwable) {
-            return Result.failure(
-                workDataOf(
-                    RESULT_DOWNLOAD_FILES to ex.localizedMessage
-                )
-            )
         }
+        urlsFileHelper.saveResults(downloads)
+        return Result.success()
     }
 }

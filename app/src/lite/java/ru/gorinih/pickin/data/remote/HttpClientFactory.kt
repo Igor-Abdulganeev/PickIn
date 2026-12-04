@@ -85,9 +85,9 @@ object HttpClientFactory {
                     override fun log(message: String) {
                         val chunk = 3_900
                         when(message.length < chunk) {
-                            true -> Log.d("Instagram", message)
+                            true -> Log.d("PickIn", message)
                             false -> message.chunked(chunk).forEachIndexed {index, part ->
-                                Log.d("Instagram", "${index+1} $part")
+                                Log.d("PikIn", "${index + 1} $part")
                             }
                         }
                     }
