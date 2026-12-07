@@ -174,4 +174,6 @@ Users are responsible for complying with Instagram's terms of service, applicabl
 
 Copyright © 2026 GorInIh.
 
+See our [Privacy Policy](PRIVACY_POLICY.md).
+
 This project is licensed under the **GNU General Public License v3.0** — see the [LICENSE](LICENSE) file for details.
