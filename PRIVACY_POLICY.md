@@ -27,8 +27,10 @@ Pro** (далее — «Приложение»), разработанные **Go
 * Для поддержания активной сессии технический токен авторизации (cookie) сохраняется **исключительно
   локально в памяти вашего устройства в зашифрованном виде** (с использованием стандартных средств
   криптографической защиты Android).
-* Данные сессии никуда не отправляются и **полностью удаляются** при нажатии кнопки выхода из
-  аккаунта в настройках приложения, очистке данных приложения или его удалении с устройства.
+* Данные сессии хранятся локально на устройстве и используются исключительно для выполнения запросов
+  приложения от имени пользователя. Они не передаются разработчику и не используются для аналитики или рекламы
+  и **полностью удаляются** при нажатии кнопки выхода из аккаунта в настройках приложения, очистке данных
+  приложения или его удалении с устройства.
 
 ### 3. Взаимодействие со сторонними сервисами
 
@@ -76,7 +78,8 @@ third parties** any personal data, download history, or usage analytics.
   system **WebView** component. The App neither intercepts nor stores your password.
 * To maintain an active session, technical session tokens (cookies) are stored **exclusively locally
   on your device in encrypted form** using standard Android cryptographic mechanisms.
-* Session data is never transmitted to the developer or any third party, and is **permanently
+* Session data is stored locally on the device and used exclusively to perform app requests on behalf of the user.
+  It is not transmitted to the developer or used for analytics or advertising and is **permanently
   deleted** when you log out within the App, clear the App's data, or uninstall the App.
 
 ### 3. Third-Party Services
