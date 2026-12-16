@@ -769,7 +769,7 @@ fun SampleShareLink() {
                         .blur((10 * blurApp.value).dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.help_label_cancel),
+                        text = stringResource(R.string.text_cancel),
                         style = TextStyle(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,

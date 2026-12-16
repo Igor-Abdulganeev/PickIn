@@ -21,6 +21,10 @@
     <string name="button_text_help">Help</string>
     <string name="count_selected_label">Files selected for download: %1$s</string>
 
+    <string name="text_cancel">Cancel</string>
+
+    <string name="result_notification_files">Files processed: %1$s of %2$s\nfailed downloads: %3$s</string>
+    <string name="result_notification_error">Download interrupted: %1$s</string>
     <string name="result_message_start">Enter a post link</string>
     <string name="result_message_founded">Found %1$s files. Downloading %2$s</string>
     <string name="result_message_downloaded">Downloaded %1$s of %2$s files</string>
@@ -39,9 +43,8 @@
     <string name="help_label_share">Share</string>
     <string name="help_label_add_history">Add to story</string>
     <string name="help_label_copy">Copy link</string>
-    <string name="help_label_cancel">Cancel</string>
     <string name="help_label_edit">Copy</string>
-    <string name="help_label_url">https://.../p/gHf4rlfc</string>
+    <string name="help_label_url">https://…/p/gHf4rlfc</string>
 
     <string name="help_app_name">PickIn</string>
     <string name="help_version">Version %1$s %2$s</string>
@@ -63,5 +66,7 @@
     <string name="about_code_name">GitHub</string>
     <string name="about_copyright">© 2026 GorInIh. All rights reserved.</string>
     <string name="button_text_share">Share Media</string>
+
+    <string name="notification_header">Downloading media</string>
 
 </resources>
