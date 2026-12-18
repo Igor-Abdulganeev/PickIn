@@ -13,13 +13,12 @@
     <string name="list_media_download_second">Photos</string>
     <string name="list_media_download_third">Videos</string>
     <string name="setting_key_auto_complete">Process posts automatically</string>
-    <string name="button_text_selected_download">Download Selected</string>
+    <string name="button_text_selected_download">Download Selected: %1$s</string>
     <string name="button_text_clear">Clear</string>
     <string name="edit_text_label">Enter a link</string>
     <string name="header_status_label">Status:</string>
     <string name="button_text_settings">Settings</string>
     <string name="button_text_help">Help</string>
-    <string name="count_selected_label">Files selected for download: %1$s</string>
 
     <string name="text_cancel">Cancel</string>
 
@@ -28,6 +27,8 @@
     <string name="result_message_start">Enter a post link</string>
     <string name="result_message_founded">Found %1$s files. Downloading %2$s</string>
     <string name="result_message_downloaded">Downloaded %1$s of %2$s files</string>
+    <string name="result_message_downloaded_started">Downloading files…</string>
+    <string name="result_message_downloaded_background">File download complete</string>
     <string name="result_message_download_post">Downloading post</string>
     <string name="result_message_looking_for_media">Looking for media links</string>
     <string name="result_message_not_founded_media">No media links found</string>
@@ -58,6 +59,10 @@
     <string name="help_text_setting_manual">\tPreview loads thumbnails of all media in the post first, so you can choose which files you want. You can also turn off automatic processing in Settings. When this option is disabled, previews are loaded only after you tap the Process Post button.</string>
     <string name="help_text_preview_photo">\tFor photos:</string>
     <string name="help_text_preview_video">\tFor videos:</string>
+    <string name="help_text_label_mini_main">Thumbnails have labels</string>
+    <string name="help_text_label_mini_empty">\tnot selected: </string>
+    <string name="help_text_label_mini_selected">\tselected, not downloaded: </string>
+    <string name="help_text_label_mini_downloaded">\tselected, downloaded: </string>
     <string name="help_text_clear_cache">\tClearing service files removes internal files used by the app to exchange data between its components. You can use this option if the app encounters a critical error.</string>
     <string name="help_text_restrictions">* — This is a product of Meta Platforms, Inc., whose activities are recognized as extremist and prohibited in the Russian Federation.</string>
 
