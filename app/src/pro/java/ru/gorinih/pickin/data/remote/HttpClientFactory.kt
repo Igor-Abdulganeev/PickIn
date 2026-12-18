@@ -67,7 +67,15 @@ object HttpClientFactory {
             header(HttpHeaders.AcceptLanguage, "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7")
             header("Priority", "u=0, i")
             sessionManager.session.value?.let { currentSession ->
-                header(HttpHeaders.Cookie, currentSession.rawCookies)
+
+                val filteredCookies = currentSession.rawCookies
+                    .split(";")
+                    .map { it.trim() }
+                    .filterNot {
+                        it.startsWith("dpr=") || it.startsWith("wd=")
+                    }
+                    .joinToString("; ")
+                header(HttpHeaders.Cookie, filteredCookies)
                 header("X-CSRFToken", currentSession.csrfToken)
             }
         }
