@@ -72,7 +72,7 @@
     <string name="about_code_description">"Исходный код доступен на "</string>
     <string name="about_code_url">https://github.com/Igor-Abdulganeev/PickIn</string>
     <string name="about_code_name">GitHub</string>
-    <string name="about_copyright">© 2026 GorInIh. Все права защищены.</string>
+    <string name="about_copyright">© 2026 GorInIh.</string>
     <string name="button_text_share">Поделиться медиа</string>
 
     <string name="notification_header">Загрузка медиа</string>

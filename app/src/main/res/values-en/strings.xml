@@ -69,7 +69,7 @@
     <string name="about_code_description">"Source code is available on "</string>
     <string name="about_code_url">https://github.com/Igor-Abdulganeev/PickIn</string>
     <string name="about_code_name">GitHub</string>
-    <string name="about_copyright">© 2026 GorInIh. All rights reserved.</string>
+    <string name="about_copyright">© 2026 GorInIh.</string>
     <string name="button_text_share">Share Media</string>
 
     <string name="notification_header">Downloading media</string>
