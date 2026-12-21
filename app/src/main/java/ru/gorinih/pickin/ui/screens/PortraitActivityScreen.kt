@@ -7,14 +7,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Devices
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.toImmutableList
 import ru.gorinih.pickin.R
+import ru.gorinih.pickin.ui.PreviewTheme
 import ru.gorinih.pickin.ui.models.EventImageCopy
 import ru.gorinih.pickin.ui.models.MediaItem
 import ru.gorinih.pickin.ui.models.ResultMessage
@@ -41,7 +45,12 @@ fun PortraitActivityScreen(
             horizontalArrangement = Arrangement.SpaceAround
         ) {
             ChipItem(
-                text = stringResource(R.string.button_text_settings),
+                text = {
+                    Text(
+                        text = stringResource(R.string.button_text_settings),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
+                },
                 index = 0,
                 isSelected = imageCopyState.blocks[ScreenBlocks.SETTINGS] == true,
                 leadIcon = null,
@@ -54,7 +63,12 @@ fun PortraitActivityScreen(
                 }
             )
             ChipItem(
-                text = stringResource(R.string.button_text_help),
+                text = {
+                    Text(
+                        text = stringResource(R.string.button_text_help),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
+                },
                 index = 1,
                 isSelected = imageCopyState.blocks[ScreenBlocks.HELP] == true,
                 leadIcon = null,
@@ -66,21 +80,37 @@ fun PortraitActivityScreen(
                     event(EventImageCopy.RotateVisibilityHelp)
                 }
             )
+            ChipItem(
+                text = {
+                    Icon(imageVector = Icons.Outlined.EditNote, contentDescription = null)
+                },
+                index = 2,
+                isSelected = imageCopyState.blocks[ScreenBlocks.INPUT] == true,
+                leadIcon = null,
+                onClick = {
+                    event(EventImageCopy.RotateVisibilityInput)
+                }
+            )
         }
+        StatusScreen(
+            result = { imageCopyState.result },
+        )
+
         AnimatedVisibility(
-            visible = imageCopyState.blocks[ScreenBlocks.INPUT] == true &&
-                    imageCopyState.blocks[ScreenBlocks.SETTINGS] == false &&
-                    imageCopyState.blocks[ScreenBlocks.HELP] == false
+            visible = imageCopyState.blocks[ScreenBlocks.INPUT] == true
         ) {
             EnterUrlScreen(
+                modifier = Modifier.padding(bottom = 8.dp),
                 url = { imageCopyState.url },
                 job = { imageCopyState.job },
-                result = { imageCopyState.result },
-                typeDownload = { imageCopyState.selectedTypeDownload },
                 onChangeUrl = { newUrl ->
                     event(EventImageCopy.OnChangeUrl(newUrl = newUrl))
                 },
-                onDownloadUrl = { event(EventImageCopy.GetPostData) },
+                onDownloadUrl = {
+                    if (imageCopyState.blocks[ScreenBlocks.SETTINGS] == true) event(EventImageCopy.RotateVisibilitySettings)
+                    if (imageCopyState.blocks[ScreenBlocks.HELP] == true) event(EventImageCopy.RotateVisibilityHelp)
+                    event(EventImageCopy.GetPostData)
+                },
                 onClear = { event(EventImageCopy.ClearData()) }
             )
         }
@@ -134,10 +164,7 @@ fun PortraitActivityScreen(
 
 }
 
-@Preview(
-    showBackground = true,
-    device = Devices.PHONE
-)
+@PreviewTheme
 @Composable
 fun PortraitActivityScreenPreview(
 ) {

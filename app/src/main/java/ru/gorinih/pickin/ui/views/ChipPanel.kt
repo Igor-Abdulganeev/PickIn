@@ -56,7 +56,12 @@ fun ChipPanelSelectTypeList(
             }
             textChips.forEachIndexed { index, text ->
                 ChipItem(
-                    text = text,
+                    text = {
+                        Text(
+                            text = text,
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    },
                     index = index,
                     isSelected = index == select,
                     onClick = onClick,

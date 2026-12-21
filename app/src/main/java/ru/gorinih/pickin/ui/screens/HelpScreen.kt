@@ -29,8 +29,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.AutoMode
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.EmergencyRecording
 import androidx.compose.material.icons.outlined.Link
@@ -80,10 +82,7 @@ import kotlinx.coroutines.delay
 import ru.gorinih.pickin.BuildConfig
 import ru.gorinih.pickin.R
 import ru.gorinih.pickin.ui.models.HelpAnimationSteps
-import ru.gorinih.pickin.ui.models.ResultMessage
 import ru.gorinih.pickin.ui.models.StatusJob
-import ru.gorinih.pickin.ui.models.TypeDownload
-import ru.gorinih.pickin.ui.models.TypeResult
 import ru.gorinih.pickin.ui.theme.PickInTheme
 import ru.gorinih.pickin.ui.views.ChipPanelSelectTypeList
 import kotlin.time.Duration.Companion.milliseconds
@@ -261,6 +260,76 @@ fun HelpScreen() {
             )
 
         }
+        Text(
+            text = stringResource(R.string.help_text_label_mini_main),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            color = MaterialTheme.colorScheme.onSurface,
+            style = MaterialTheme.typography.bodyMedium,
+            textAlign = TextAlign.Justify
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.help_text_label_mini_empty),
+                modifier = Modifier,
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Start
+            )
+            Icon(
+                imageVector = Icons.Outlined.BookmarkBorder,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.help_text_label_mini_selected),
+                modifier = Modifier,
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Start
+            )
+            Icon(
+                imageVector = Icons.Filled.Bookmark,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.error
+            )
+        }
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = stringResource(R.string.help_text_label_mini_downloaded),
+                modifier = Modifier,
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.bodyMedium,
+                textAlign = TextAlign.Start
+            )
+            Icon(
+                imageVector = Icons.Filled.Bookmark,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary
+            )
+        }
+
+
         Text(
             text = stringResource(R.string.help_text_clear_cache),
             modifier = Modifier
@@ -769,7 +838,7 @@ fun SampleShareLink() {
                         .blur((10 * blurApp.value).dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.help_label_cancel),
+                        text = stringResource(R.string.text_cancel),
                         style = TextStyle(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
@@ -891,13 +960,6 @@ fun SampleShareLink() {
                     .background(color = MaterialTheme.colorScheme.background),
                 url = { url },
                 job = { StatusJob.DOWNLOAD_POST },
-                result = {
-                    ResultMessage(
-                        message = R.string.button_text_research,
-                        type = TypeResult.WORK
-                    )
-                },
-                typeDownload = { TypeDownload.MANUAL },
                 onChangeUrl = {},
                 onDownloadUrl = {},
                 onClear = {}

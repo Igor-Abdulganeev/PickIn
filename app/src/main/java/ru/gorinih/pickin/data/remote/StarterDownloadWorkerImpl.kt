@@ -5,6 +5,7 @@ import androidx.work.Constraints
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import kotlinx.coroutines.flow.Flow
@@ -41,6 +42,7 @@ class StarterDownloadWorkerImpl(
                     requiredNetworkType = NetworkType.CONNECTED
                 )
             )
+            .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .build()
         workManager.enqueueUniqueWork(
             request = request,
@@ -53,7 +55,7 @@ class StarterDownloadWorkerImpl(
             }
             .transformWhile { workInfo ->
                 when (workInfo.state) {
-                    WorkInfo.State.FAILED, WorkInfo.State.CANCELLED -> {
+                    WorkInfo.State.FAILED -> {
                         val message = workInfo.outputData.getString(RESULT_DOWNLOAD_FILES)
                             ?: "Unknown error download files."
                         emit(DownloadState.Error(message))
@@ -70,7 +72,7 @@ class StarterDownloadWorkerImpl(
                         true
                     }
 
-                    WorkInfo.State.SUCCEEDED -> {
+                    WorkInfo.State.SUCCEEDED, WorkInfo.State.CANCELLED -> {
                         val listUrls = urlsFileHelper.consumeResults()
                         emit(DownloadState.Success(listUrls))
                         false
@@ -81,5 +83,6 @@ class StarterDownloadWorkerImpl(
 
     companion object {
         private const val UNIQUE_WORK_NAME = "media_download_queue"
+        const val STATUS_NOTIFICATION_ID = 112001
     }
 }

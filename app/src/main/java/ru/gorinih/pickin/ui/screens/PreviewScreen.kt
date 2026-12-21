@@ -16,13 +16,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import ru.gorinih.pickin.R
+import ru.gorinih.pickin.ui.PreviewTheme
 import ru.gorinih.pickin.ui.models.MediaItem
 import ru.gorinih.pickin.ui.models.StatusJob
+import ru.gorinih.pickin.ui.theme.PickInTheme
 import ru.gorinih.pickin.ui.views.DividerHorizontalTransparent
 import ru.gorinih.pickin.ui.views.ElevateButton
 import ru.gorinih.pickin.ui.views.ItemMediaCard
@@ -56,29 +57,23 @@ fun PreviewScreen(
                     shape = RoundedCornerShape(size = 20.dp)
                 )
         ) {
-
             ElevateButton(
-                text = { Text(text = stringResource(R.string.button_text_selected_download)) },
+                text = {
+                    Text(
+                        text = stringResource(
+                            R.string.button_text_selected_download,
+                            selectedMedia.count { s -> !downloadedMedia.contains(s) }
+                        )
+                    )
+                },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 8.dp, horizontal = 8.dp),
+                    .padding(vertical = 2.dp, horizontal = 8.dp),
                 enabled = selectedMedia.isNotEmpty() && job() == StatusJob.WAITING_JOB &&
-                !downloadedMedia.containsAll(selectedMedia),
+                        !downloadedMedia.containsAll(selectedMedia),
                 onSavedClick = onStartDownload
             )
-            Text(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                text = stringResource(R.string.count_selected_label,
-                    "${selectedMedia.count { s -> !downloadedMedia.contains(s) }}"),
-                style = MaterialTheme.typography.labelMedium
-                    .copy(color = MaterialTheme.colorScheme.tertiary,
-                        fontWeight = FontWeight.SemiBold),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            DividerHorizontalTransparent(modifier = Modifier.padding(vertical = 8.dp))
+            DividerHorizontalTransparent(modifier = Modifier.padding(vertical = 2.dp))
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -108,4 +103,49 @@ fun PreviewScreen(
     }
 }
 
-
+@PreviewTheme
+@Composable
+fun PreviewScreenPreview() {
+    PickInTheme() {
+        PreviewScreen(
+            listMedia = listOf(
+                MediaItem(
+                    isVideo = false,
+                    previewUrl = "preview1",
+                    mediaUrl = "media1",
+                    width = 120,
+                    height = 120,
+                    author = "Pre Author",
+                    nickName = "@Nick",
+                    sharedUrl = "shared1"
+                ),
+                MediaItem(
+                    isVideo = true,
+                    previewUrl = "preview2",
+                    mediaUrl = "media2",
+                    width = 120,
+                    height = 120,
+                    author = "Pre Author",
+                    nickName = "@Nick",
+                    sharedUrl = "shared2"
+                ),
+                MediaItem(
+                    isVideo = false,
+                    previewUrl = "preview3",
+                    mediaUrl = "media3",
+                    width = 120,
+                    height = 120,
+                    author = "Pre Author",
+                    nickName = "@Nick",
+                    sharedUrl = "shared3"
+                ),
+            ).toImmutableList(),
+            job = { StatusJob.WAITING_JOB },
+            selectedList = { listOf<String>("preview2").toImmutableList() },
+            downloadedList = { emptyList<String>().toImmutableList() },
+            onStartDownload = {},
+            onClickMedia = {},
+            onShareMedia = {}
+        )
+    }
+}

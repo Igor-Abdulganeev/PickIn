@@ -13,17 +13,22 @@
     <string name="list_media_download_second">Фото</string>
     <string name="list_media_download_third">Видео</string>
     <string name="setting_key_auto_complete">Автообработка публикации</string>
-    <string name="button_text_selected_download">Загрузить выбранное</string>
+    <string name="button_text_selected_download">Загрузить выбранное: %1$s</string>
     <string name="button_text_clear">Очистить</string>
     <string name="edit_text_label">введите адрес</string>
     <string name="header_status_label">Статус:</string>
     <string name="button_text_settings">Настройки</string>
     <string name="button_text_help">Помощь</string>
-    <string name="count_selected_label">Выбрано файлов для загрузки: %1$s</string>
 
+    <string name="text_cancel">Отмена</string>
+
+    <string name="result_notification_files">Файлов обработано: %1$s из %2$s\nнеудачных загрузок: %3$s</string>
+    <string name="result_notification_error">Загрузка прервана: %1$s</string>
     <string name="result_message_start">Введите адрес публикации</string>
-    <string name="result_message_founded">Найдено файлов %1$s, скачиваем %2$s</string>
+    <string name="result_message_founded">Скачиваем %2$s из %1$s</string>
     <string name="result_message_downloaded">Скачано файлов %1$s из %2$s</string>
+    <string name="result_message_downloaded_started">Скачиваем файлы…</string>
+    <string name="result_message_downloaded_background">Загрузка файлов завершена</string>
     <string name="result_message_download_post">Скачиваем пост</string>
     <string name="result_message_looking_for_media">Ищем ссылки на медиа</string>
     <string name="result_message_not_founded_media">Не удалось найти ссылки</string>
@@ -39,9 +44,8 @@
     <string name="help_label_share">Поделиться</string>
     <string name="help_label_add_history">Добавить в историю</string>
     <string name="help_label_copy">Копировать ссылку</string>
-    <string name="help_label_cancel">Отмена</string>
     <string name="help_label_edit">Копировать</string>
-    <string name="help_label_url">https://.../p/gHf4rlfc</string>
+    <string name="help_label_url">https://…/p/gHf4rlfc</string>
 
     <string name="help_app_name">PickIn</string>
     <string name="help_version">версия %1$s %2$s</string>
@@ -58,13 +62,19 @@
     <string name="help_text_setting_manual">\t«Предпросмотр» — сначала загружает миниатюры всех файлов из публикации, чтобы вы могли выбрать нужные. Дополнительно в настройках можно отключить автообработку: тогда загрузка превью начнётся только после нажатия кнопки «Обработать публикацию».</string>
     <string name="help_text_preview_photo">\tДля фотографий:</string>
     <string name="help_text_preview_video">\tДля видео:</string>
+    <string name="help_text_label_mini_main">Миниатюры имеют метки</string>
+    <string name="help_text_label_mini_empty">\tне выбрана: </string>
+    <string name="help_text_label_mini_selected">\tвыбрана, не загружена: </string>
+    <string name="help_text_label_mini_downloaded">\tвыбрана, загружена: </string>
     <string name="help_text_clear_cache">\tОчистка служебных файлов удаляет внутренние служебные данные если возникнет критический сбой приложения.</string>
     <string name="help_text_restrictions">\t* - Продукт компании Meta, деятельность которой признана экстремистской и запрещена в РФ</string>
 
     <string name="about_code_description">"Исходный код доступен на "</string>
     <string name="about_code_url">https://github.com/Igor-Abdulganeev/PickIn</string>
     <string name="about_code_name">GitHub</string>
-    <string name="about_copyright">© 2026 GorInIh. Все права защищены.</string>
+    <string name="about_copyright">© 2026 GorInIh.</string>
     <string name="button_text_share">Поделиться медиа</string>
+
+    <string name="notification_header">Загрузка медиа</string>
 
 </resources>

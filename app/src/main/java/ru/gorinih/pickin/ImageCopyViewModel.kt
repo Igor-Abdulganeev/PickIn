@@ -84,6 +84,7 @@ class ImageCopyViewModel(
     private val selectedData: MutableList<String> = mutableListOf()
     private val sharedData: MutableMap<String, SavedFile> = mutableMapOf()
     private val downloadedData: MutableSet<String> = mutableSetOf()
+    private var downloadingCount: Int = 0
 
     init {
         viewModelScope.launch(Dispatchers.Main + coroutineExceptionHandler) {
@@ -165,6 +166,9 @@ class ImageCopyViewModel(
     private fun onChangeUrl(newUrl: String, startIfPossibly: Boolean) {
 
         if (startIfPossibly) {
+            if (imageCopyState.blocks[ScreenBlocks.INPUT] == true) rotateVisibilityInput()
+            if (imageCopyState.blocks[ScreenBlocks.SETTINGS] == true) rotateVisibilitySettings()
+            if (imageCopyState.blocks[ScreenBlocks.HELP] == true) rotateVisibilityHelp()
             clear(newUrl)
         } else {
             imageCopyState = imageCopyState.copy(url = newUrl)
@@ -426,15 +430,12 @@ class ImageCopyViewModel(
     }
 
     private suspend fun getMediaData(listUrl: List<String>) {
-        val allMediaCount = mediaData.count()
-        var countNeedDownload = listUrl.count()
-        imageCopyState =
+        if (downloadingCount == 0) imageCopyState =
             imageCopyState.copy(
                 job = StatusJob.DOWNLOAD_MEDIA,
                 result = ResultMessage(
-                    R.string.result_message_founded,
+                    R.string.result_message_downloaded_started,
                     TypeResult.WORK,
-                    arrayOf("$allMediaCount", "$countNeedDownload")
                 )
             )
 
@@ -445,6 +446,7 @@ class ImageCopyViewModel(
         ).collect { result ->
             when (result) {
                 is DownloadState.Error -> {
+                    downloadingCount = 0
                     imageCopyState = imageCopyState.copy(
                         result = ResultMessage(
                             R.string.result_message_error,
@@ -459,14 +461,17 @@ class ImageCopyViewModel(
                         val previewDownloaded =
                             mediaData.firstOrNull { it.mediaUrl == result.url }?.previewUrl
                         if (previewDownloaded != null) downloadedData.add(previewDownloaded)
-                        countNeedDownload -= 1
+                        val all = urlsFileHelper.readUrls().count()
+                        if (downloadingCount == 0 || downloadingCount < all) downloadingCount =
+                            all + 1
+                        val done = downloadingCount - all
                         imageCopyState =
                             imageCopyState.copy(
                                 job = StatusJob.DOWNLOAD_MEDIA,
                                 result = ResultMessage(
                                     R.string.result_message_founded,
                                     TypeResult.WORK,
-                                    arrayOf("$allMediaCount", "$countNeedDownload")
+                                    arrayOf("$downloadingCount", "$done")
                                 ),
                                 downloadedList = downloadedData.toImmutableList()
                             )
@@ -489,25 +494,19 @@ class ImageCopyViewModel(
                     }
                     imageCopyState = imageCopyState.copy(
                         result = ResultMessage(
-                            R.string.result_message_downloaded,
-                            TypeResult.DONE,
-                            arrayOf("${downloadedData.count()}", "$allMediaCount")
+                            R.string.result_message_downloaded_background,
+                            TypeResult.DONE
                         ),
                         job = StatusJob.WAITING_JOB,
                         downloadedList = downloadedData.toImmutableList()
                     )
+                    downloadingCount = 0
                 }
             }
         }
     }
 
     companion object {
-        /*
-                const val KEY_POST_AUTHOR = "inst.key.post.author"
-                const val KEY_POST_NICK = "inst.key.post.nick"
-                const val KEY_POST_URLS = "inst.key.post.urls"
-        */
-
         const val RESULT_KEY_FILE_URL = "inst.result.key.file.url"
         const val RESULT_KEY_FILE_IS_DONE = "inst.result.key.file.is.done"
         const val RESULT_DOWNLOAD_FILES = "inst.result.download.files"

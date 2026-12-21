@@ -1,6 +1,6 @@
 [versions]
-version-code = "10"
-version-name = "0.1"
+version-code = "11"
+version-name = "0.2"
 agp = "9.4.1"
 coreKtx = "1.19.1"
 junit = "4.13.2"

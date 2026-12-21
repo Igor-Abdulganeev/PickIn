@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -15,7 +14,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun ChipItem(
-    text: String,
+    text: @Composable () -> Unit,
     index: Int,
     isSelected: Boolean,
     leadIcon: @Composable (() -> Unit)? = null,
@@ -24,12 +23,7 @@ fun ChipItem(
     FilterChip(
         modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
         onClick = { onClick(index) },
-        label = {
-            Text(
-                text = text,
-                style = MaterialTheme.typography.labelMedium,
-            )
-        },
+        label = text,
         enabled = true,
         selected = isSelected,
         leadingIcon = leadIcon,

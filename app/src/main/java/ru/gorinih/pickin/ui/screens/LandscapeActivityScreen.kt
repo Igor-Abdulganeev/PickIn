@@ -7,6 +7,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -23,7 +28,6 @@ import ru.gorinih.pickin.ui.models.TypeResult
 import ru.gorinih.pickin.ui.models.UiState
 import ru.gorinih.pickin.ui.theme.PickInTheme
 import ru.gorinih.pickin.ui.views.ChipItem
-import kotlin.collections.mapOf
 
 /**
  * Created by Igor Abdulganeev on 06.11.2026
@@ -52,7 +56,12 @@ fun LandscapeActivityScreen(
                 horizontalArrangement = Arrangement.SpaceAround
             ) {
                 ChipItem(
-                    text = stringResource(R.string.button_text_settings),
+                    text = {
+                        Text(
+                            text = stringResource(R.string.button_text_settings),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    },
                     index = 0,
                     isSelected = imageCopyState.blocks[ScreenBlocks.SETTINGS] == true,
                     leadIcon = null,
@@ -65,7 +74,12 @@ fun LandscapeActivityScreen(
                     }
                 )
                 ChipItem(
-                    text = stringResource(R.string.button_text_help),
+                    text = {
+                        Text(
+                            text = stringResource(R.string.button_text_help),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    },
                     index = 1,
                     isSelected = imageCopyState.blocks[ScreenBlocks.HELP] == true,
                     leadIcon = null,
@@ -77,19 +91,40 @@ fun LandscapeActivityScreen(
                         event(EventImageCopy.RotateVisibilityHelp)
                     }
                 )
+                ChipItem(
+                    text = {
+                        Icon(imageVector = Icons.Outlined.EditNote, contentDescription = null)
+                    },
+                    index = 2,
+                    isSelected = imageCopyState.blocks[ScreenBlocks.INPUT] == true,
+                    leadIcon = null,
+                    onClick = {
+                        event(EventImageCopy.RotateVisibilityInput)
+                    }
+                )
+
             }
+
+            StatusScreen(
+                result = { imageCopyState.result },
+            )
+
             AnimatedVisibility(
                 visible = imageCopyState.blocks[ScreenBlocks.INPUT] == true
             ) {
                 EnterUrlScreen(
                     url = { imageCopyState.url },
                     job = { imageCopyState.job },
-                    result = { imageCopyState.result },
-                    typeDownload = { imageCopyState.selectedTypeDownload },
                     onChangeUrl = { newUrl ->
                         event(EventImageCopy.OnChangeUrl(newUrl = newUrl))
                     },
-                    onDownloadUrl = { event(EventImageCopy.GetPostData) },
+                    onDownloadUrl = {
+                        if (imageCopyState.blocks[ScreenBlocks.SETTINGS] == true) event(
+                            EventImageCopy.RotateVisibilitySettings
+                        )
+                        if (imageCopyState.blocks[ScreenBlocks.HELP] == true) event(EventImageCopy.RotateVisibilityHelp)
+                        event(EventImageCopy.GetPostData)
+                    },
                     onClear = { event(EventImageCopy.ClearData()) }
                 )
             }
