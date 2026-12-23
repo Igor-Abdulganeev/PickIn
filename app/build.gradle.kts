@@ -72,7 +72,7 @@ android {
 
     defaultConfig {
         applicationId = "ru.gorinih.pickin"
-        minSdk = 33
+        minSdk = 29
         targetSdk = 37
         versionCode = vCode
         versionName = vName

@@ -3,6 +3,7 @@ package ru.gorinih.pickin.data.remote
 import android.content.Context
 import androidx.core.app.NotificationManagerCompat
 import androidx.work.CoroutineWorker
+import androidx.work.ForegroundInfo
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import ru.gorinih.pickin.ImageCopyViewModel.Companion.RESULT_DOWNLOAD_FILES
@@ -135,5 +136,18 @@ class DownloadWorker(
         )
         showStatusNotification(context = context, statusMessage = notifyMessage)
         return Result.success()
+    }
+
+    override suspend fun getForegroundInfo(): ForegroundInfo {
+        val countFiles = 0 + urlsFileHelper.readUrls().count()
+        val notifyMessage = context.getString(
+            R.string.result_notification_files, "0",
+            countFiles.toString(), "0"
+        )
+        return showForegroundNotification(
+            context = context,
+            statusMessage = notifyMessage,
+            workId = id
+        )
     }
 }

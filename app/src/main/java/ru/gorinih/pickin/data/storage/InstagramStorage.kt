@@ -36,7 +36,7 @@ class InstagramStorage(
         val contentResolver = context.contentResolver ?: return
         val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
         val targetPath = "${Environment.DIRECTORY_DOWNLOADS}/PickInSave/$SHARE_DIR/"
-        val selection = "${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?"
+        val selection = "${MediaStore.MediaColumns.RELATIVE_PATH} = ?"
         val selectionArgs = arrayOf("$targetPath%")
         try {
             contentResolver.delete(collection, selection, selectionArgs)
@@ -54,10 +54,11 @@ class InstagramStorage(
         val fileName =
             url.substringAfterLast("/").substringBefore("?") + "_" + System.currentTimeMillis()
         val mimeType = getMimeType(url)
+        val safeName = authorName.replace(Regex("[^\\p{L}\\p{N}]"), "").trim()
         val dir = when {
-            authorNick.isNotEmpty() && authorName.isNotEmpty() -> "$authorNick ($authorName)"
+            authorNick.isNotEmpty() && safeName.isNotEmpty() -> "$authorNick ($safeName)"
             authorNick.isNotEmpty() -> authorNick
-            authorName.isNotEmpty() -> authorName
+            safeName.isNotEmpty() -> safeName
             else -> "Default"
         }
         val contentValue = ContentValues().apply {
@@ -77,24 +78,26 @@ class InstagramStorage(
 
         var isDownloaded = false
         return try {
-            httpClient.prepareGet(url).execute { response ->
+            val networkError: DownloadResult.DownloadError? =
+                httpClient.prepareGet(url).execute { response ->
                 if (!response.status.isSuccess()) return@execute DownloadResult.DownloadError(
                     errorMessage = "Error request ${response.status.value} / ${response.status.description}"
                 )
+                    val outputStream = contentResolver.openOutputStream(fileUri)
+                        ?: return@execute DownloadResult.DownloadError(errorMessage = "Can`t open file to write")
 
-                contentResolver.openOutputStream(fileUri).use { outputStream ->
-                    if (outputStream == null) return@use DownloadResult.DownloadError(errorMessage = "Can`t open file to write")
-
+                    outputStream.use { outputStream ->
                     val channelDownload: ByteReadChannel = response.bodyAsChannel()
-
                     downloadStreamFile(channelDownload, outputStream)
                 }
+                    null
             }
+            if (networkError != null) return networkError
 
             val contentUpdateValue = ContentValues().apply {
                 put(MediaStore.Downloads.IS_PENDING, 0)
             }
-            contentResolver.update(fileUri, contentUpdateValue, null)
+            contentResolver.update(fileUri, contentUpdateValue, null, null)
             isDownloaded = true
             DownloadResult.DownloadSuccess(fileUri = fileUri, fileType = mimeType)
         } catch (_: CancellationException) {
@@ -103,7 +106,7 @@ class InstagramStorage(
             DownloadResult.DownloadError(errorMessage = ex.localizedMessage)
         } finally {
             if (!isDownloaded) {
-                contentResolver.delete(fileUri, null)
+                contentResolver.delete(fileUri, null, null)
             }
         }
     }

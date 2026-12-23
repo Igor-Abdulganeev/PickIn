@@ -48,7 +48,7 @@ fun showForegroundNotification(
         )
         .build()
 
-    return if (Build.VERSION.SDK_INT >= 34) {
+    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         ForegroundInfo(
             FOREGROUND_NOTIFICATION_ID,
             notification,
