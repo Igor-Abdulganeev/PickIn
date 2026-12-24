@@ -452,7 +452,8 @@ class ImageCopyViewModel(
                             R.string.result_message_error,
                             TypeResult.ERROR,
                             arrayOf(result.errorMessage ?: "Unknown error")
-                        )
+                        ),
+                        job = StatusJob.WAITING_JOB
                     )
                 }
 

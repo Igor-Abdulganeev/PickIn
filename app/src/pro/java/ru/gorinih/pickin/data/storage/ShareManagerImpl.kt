@@ -4,12 +4,14 @@ import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.MediaStore
 import android.widget.Toast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import ru.gorinih.pickin.data.storage.models.DownloadResult
 import ru.gorinih.pickin.data.storage.models.SavedFile
+import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * Created by Igor Abdulganeev on 19.11.2026
@@ -62,11 +64,18 @@ class ShareManagerImpl(
     private suspend fun checkUri(contentUri: Uri): Boolean = withContext(Dispatchers.IO){
         val contentResolver = context.contentResolver ?: return@withContext false
         return@withContext try {
-            val protectionKeys = arrayOf(
-                MediaStore.MediaColumns.SIZE,
-                MediaStore.MediaColumns.IS_PENDING,
-                MediaStore.MediaColumns.IS_TRASHED
-            )
+            val protectionKeys = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                arrayOf(
+                    MediaStore.MediaColumns.SIZE,
+                    MediaStore.MediaColumns.IS_PENDING,
+                    MediaStore.MediaColumns.IS_TRASHED
+                )
+            } else {
+                arrayOf(
+                    MediaStore.MediaColumns.SIZE,
+                    MediaStore.MediaColumns.IS_PENDING
+                )
+            }
             val isMetadataValid: Boolean = contentResolver.query(
                 contentUri,
                 protectionKeys,
@@ -77,8 +86,12 @@ class ShareManagerImpl(
                 if (!cursor.moveToFirst()) return@use false
 
                 val indexSize = cursor.getColumnIndex(MediaStore.MediaColumns.SIZE)
-                val indexTrash = cursor.getColumnIndex(MediaStore.MediaColumns.IS_TRASHED)
                 val indexPending = cursor.getColumnIndex(MediaStore.MediaColumns.IS_PENDING)
+                val indexTrash = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    cursor.getColumnIndex(MediaStore.MediaColumns.IS_TRASHED)
+                } else {
+                    -1
+                }
 
                 val size = if (indexSize!=-1) cursor.getLong(indexSize) else 0L
                 val isTrash = indexTrash!= -1 && cursor.getInt(indexTrash) == 1
@@ -93,6 +106,8 @@ class ShareManagerImpl(
                 descriptor.length > 0
             } ?: false
 
+        } catch (ex: CancellationException) {
+            throw ex
         } catch (_: Throwable) {
             false
         }
